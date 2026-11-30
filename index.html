@@ -556,8 +556,71 @@ header h1 .pxt:last-child{margin-left:4px;align-self:flex-end;margin-bottom:2px}
 .certname{font:900 34px var(--mono);margin:6px 0;color:var(--ink)}
 @media print{body.printcert *{visibility:hidden!important}body.printcert .cert,body.printcert .cert *{visibility:visible!important}body.printcert .cert{position:fixed;left:5%;top:5%;width:90%;box-shadow:none}}
 
+
+/* Tetris des bits */
+.btgame{display:flex;gap:14px;justify-content:center;align-items:flex-start;margin-top:10px}
+.btside{display:flex;flex-direction:column;gap:10px;width:128px}
+.btbox{background:#14162b;border:3px solid var(--ink);padding:8px;color:#fff;text-align:center;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.btbox h4{margin:0 0 6px;font:bold 12px var(--mono);text-transform:uppercase;color:#ffd400}
+.btmini{display:block;margin:4px auto}
+.btstat{display:flex;justify-content:space-between;align-items:baseline;font:12px var(--mono);gap:6px}
+.btstat b{font-size:17px;color:#ffd400}
+.btmid{position:relative}
+.btboard{display:block;border:4px solid var(--ink);background:#14162b;touch-action:none;box-shadow:6px 6px 0 rgba(0,0,0,.45);cursor:pointer}
+.btover{position:absolute;inset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,22,43,.88);color:#fff;text-align:center;padding:14px;line-height:1.5}
+.btover b{font:900 22px var(--mono);color:#ffd400;text-transform:uppercase}
+.btpad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px;user-select:none;-webkit-user-select:none}
+.btpad .b{min-width:56px;font-size:20px;padding:10px 12px;touch-action:none}
+.bthelp{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+.btbin{margin-top:14px;background:#f4f1ea;border:3px solid var(--ink);padding:10px 12px;color:var(--ink)}
+.btgrid{display:grid;gap:3px;margin:6px 0 4px}
+.btw{font:bold 13px var(--mono);text-align:center;background:#eef0fa;padding:3px 0}
+.btc{font:900 20px var(--mono);text-align:center;color:#fff;padding:4px 0}
+.btc.b1{background:#e30613}.btc.b0{background:#3fa9f5}
+.bteq{font-size:18px;margin-bottom:8px}
+@media (max-width:760px){
+  .btgame{flex-wrap:wrap;gap:8px}
+  .btside{flex-direction:row;width:auto;gap:8px}
+  .btleft{order:0}.btright{order:1}
+  .btmid{order:2;flex-basis:100%;display:flex;justify-content:center}
+  .btover{inset:4px calc(50% - var(--bw,140px))}
+  .btbox{padding:5px}
+  .btright .btbox{display:flex;align-items:center;gap:4px}.btright .btbox h4{margin:0}
+  .btstat{font-size:11px}.btstat b{font-size:14px}
+  .btpad .b{min-width:0;flex:1;font-size:18px;padding:10px 4px}
+  .btw{font-size:10px}.btc{font-size:16px}
+}
+
+/* Ver binaire */
+.wmtgt{background:#f4f1ea;border:3px solid var(--ink);padding:10px 12px;margin:10px 0;color:var(--ink)}
+.wmtline{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wmtline .bigtarget{font-size:40px}
+.wmsofar{margin-left:auto;font:bold 16px var(--mono)}
+.wmslots{display:grid;gap:3px;margin:8px 0}
+.wmw{font:bold 14px var(--mono);text-align:center;background:#eef0fa;padding:4px 0;border:3px solid transparent}
+.wmb{font:900 24px var(--mono);text-align:center;background:#fff;border:3px solid var(--line);padding:2px 0;color:#bbb}
+.wmw.cur,.wmb.cur{border-color:#ffd400;background:#fff6cc}
+.wmb.on{color:#fff}.wmb.b1{background:#e30613;border-color:#e30613}.wmb.b0{background:#3fa9f5;border-color:#3fa9f5}
+.wmq{font-size:17px;min-height:1.4em}
+.wm1,.wm0{display:inline-block;color:#fff;font:900 16px var(--mono);padding:0 6px}.wm1{background:#e30613}.wm0{background:#3fa9f5}
+.wmgame{display:flex;gap:14px;justify-content:center;align-items:flex-start}
+.wmside{width:140px}
+.wmpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-areas:". u ." "l d r";gap:6px;justify-content:center;margin-top:12px;user-select:none;-webkit-user-select:none}
+.wmpad .b{font-size:22px;padding:10px 0;touch-action:none}
+.wmpad .wu{grid-area:u}.wmpad .wl{grid-area:l}.wmpad .wd{grid-area:d}.wmpad .wr{grid-area:r}
+@media (max-width:760px){
+  .wmgame{flex-wrap:wrap;gap:8px}.wmside{order:0;width:auto}.wmgame .btmid{order:1;flex-basis:100%;display:flex;justify-content:center}
+  .wmside .btstats{display:flex;gap:12px}
+  .wmtline{font-size:16px}.wmtline .bigtarget{font-size:30px}.wmw{font-size:10px}.wmb{font-size:18px}.wmq{font-size:15px}
+  .wmpad{grid-template-columns:repeat(3,72px)}
+}
 /* ===================== SMARTPHONES ===================== */
 .circ{max-width:100%;height:auto}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+button,.dot,.bit,.cbtn,.mbtn,.lb,.bcard,canvas,[onclick]{touch-action:manipulation}
+.drawer{height:100dvh}
+.story{overflow-y:auto}
 .code{overflow-x:auto;max-width:100%}
 .kmin{display:none;font:inherit;font-size:18px;padding:8px 10px;border:3px solid var(--ink);width:100%;max-width:340px}
 @media (pointer:coarse){.kmin{display:block}}
@@ -602,6 +665,27 @@ header h1 .pxt:last-child{margin-left:4px;align-self:flex-end;margin-bottom:2px}
   .cele .ct{font-size:22px}
   .opts.row .opt{min-width:90px;font-size:22px}
   .story .box{padding:18px}
+  /* --- iPhone : en-tête compact --- */
+  header{padding:6px 8px 8px!important}
+  header .top{gap:6px!important}
+  header h1 canvas.fox{width:30px!important;height:auto!important}
+  header h1 canvas.pxt:last-child{display:none!important}
+  .total{font-size:16px!important}
+  .row2{flex-direction:row!important;align-items:center!important;gap:6px}
+  .row2 .missions{flex:1;min-width:0}
+  .hbtns{margin-top:0!important;flex-wrap:nowrap!important;gap:5px!important}
+  .presbtn{display:none!important}
+  .sndbtn,.asciibtn{font-size:0!important;padding:5px 7px!important;line-height:0}
+  .sndbtn canvas.ico,.asciibtn canvas.ico{width:20px!important;height:20px!important;margin:0!important}
+  .cbtn,.mbtn{font-size:12px!important;padding:6px 9px!important}
+  .consigne .fox{display:none!important}
+  .consigne .bubble::before,.consigne .bubble::after{display:none!important}
+  .consigne > div:last-child, .consigne .bubble{width:100%}
+  .bubble{font-size:17px!important}
+  .story{align-items:flex-start!important;padding:12px}
+  .story .box{margin:auto}
+  .story .box > div:first-child canvas{max-width:40%;height:auto}
+  .fab{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;font-size:18px!important;padding:12px 18px!important}
 }
 main{color:#fff}
 .printonly{color:#000}
@@ -665,12 +749,12 @@ const CHAPTERS = [
       { q: "Maintenant, éteins la lampe.", t: 0, why: "Pas de courant = 0. Un bit ne peut avoir que 2 valeurs : 0 ou 1. C'est tout !" } ] },
   { title: "Les possibilités", type: "combos",
     consigne: "Un seul bit, c'est peu. Mais si on en met plusieurs côte à côte ?",
-    sub: "Devine d'abord, puis regarde toutes les possibilités apparaître.",
+    sub: "Un état = une façon de régler les bits (0 ou 1). Devine combien il y en a, puis regarde-les tous apparaître.",
     items: [
-      { n: 1, ok: 2, why: "1 bit → 2 possibilités : 0 ou 1." },
-      { n: 2, ok: 4, why: "2 bits → 4 possibilités : 00, 01, 10, 11. C'est le double !" },
-      { n: 3, ok: 8, why: "3 bits → 8 possibilités. Chaque bit en plus double le nombre : 2, 4, 8…" },
-      { n: 8, ok: 256, why: "8 bits → 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 possibilités. 8 bits, ça s'appelle un octet." } ] },
+      { n: 1, ok: 2, why: "1 bit → 2 états différents : 0 ou 1." },
+      { n: 2, ok: 4, why: "2 bits → 4 états différents : 00, 01, 10, 11. C'est le double !" },
+      { n: 3, ok: 8, why: "3 bits → 8 états différents. Chaque bit en plus double le nombre : 2, 4, 8…" },
+      { n: 8, ok: 256, why: "8 bits → 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 états différents. 8 bits, ça s'appelle un octet." } ] },
   { title: "Je comprends", type: "quiz",
     consigne: "Réponds aux questions. Si tu te trompes, lis l'aide et réessaie.", sub: "Une étoile par question réussie.",
     items: [
@@ -680,8 +764,8 @@ const CHAPTERS = [
         hint: "Un ordinateur est fait de millions de minuscules interrupteurs.", why: "Chaque interrupteur est éteint (0) ou allumé (1). Avec beaucoup de bits, on peut tout écrire." },
       { q: "Un groupe de 8 bits s'appelle…", opts: ["un kilo", "un octet", "un pixel"], ok: 1,
         hint: "« Oct » comme dans octogone (8 côtés).", why: "8 bits = 1 octet. En anglais : a byte." },
-      { q: "Avec 4 bits, combien de possibilités différentes ?", num: true, ok: 16,
-        hint: "2 bits → 4, 3 bits → 8… Chaque bit en plus double.", why: "2 × 2 × 2 × 2 = 16 possibilités." } ] } ] },
+      { q: "Avec 4 bits, combien d'états différents peut-on écrire (de 0000 à 1111) ?", num: true, ok: 16,
+        hint: "2 bits → 4, 3 bits → 8… Chaque bit en plus double.", why: "2 × 2 × 2 × 2 = 16 états différents." } ] } ] },
 
  { fmt: "BIN", title: "2 · Compter", frag: "01001001",
    memo: ["Nous comptons en <b>base 10</b> : 10 chiffres (0 à 9).", "La machine compte en <b>base 2</b> : 2 chiffres (0 et 1).", "Quand une colonne est pleine, on repart à 0 et on ajoute 1 à gauche : 9 → 10, et en binaire 1 → 10 → 11 → 100.", "Les colonnes valent <b>1, 2, 4, 8, 16, 32, 64, 128</b> : chaque colonne vaut le double de la précédente.", "Avec <b>n bits</b> : 2ⁿ nombres, de 0 à 2ⁿ − 1. 4 bits → 0 à 15 ; pour écrire <b>16 = 10000</b>, il faut un 5e bit."],
@@ -741,7 +825,15 @@ const CHAPTERS = [
   { title: "Tetris binaire", type: "tetris",
     consigne: "Des nombres tombent. Allume les bons bits pour les détruire avant qu'ils touchent le fond !",
     sub: "Niveau 1 : petits nombres (4 bits). Puis ça accélère et les nombres grandissent. 10 blocs détruits = une étoile.",
-    items: [{ name: "tetris" }] } ] },
+    items: [{ name: "tetris" }] },
+  { title: "Tetris des bits", type: "btetris",
+    consigne: "Le vrai Tetris… mais chaque case est un bit : 1 en rouge, 0 en bleu !",
+    sub: "Complète des lignes pour les effacer. Chaque ligne effacée est lue comme un nombre binaire. 5 lignes effacées = une étoile.",
+    items: [{ name: "btetris" }] },
+  { title: "Le ver binaire", type: "worm",
+    consigne: "Le ver mange des bits. Aide-le à construire le nombre demandé !",
+    sub: "Case par case, de gauche à droite : est-ce que ce poids rentre dans ce qui reste ? Oui → mange un 1 (rouge), non → mange un 0 (bleu). 3 nombres construits = une étoile.",
+    items: [{ name: "worm" }] } ] },
 
  { fmt: "TXT", title: "4 · Le texte", frag: "01000001",
    memo: ["La machine ne connaît pas les lettres. On utilise un dictionnaire : la table <b>ASCII</b>.", "Chaque caractère = un nombre = <b>1 octet</b>. <b>A = 65</b> (01000001), B = 66, C = 67…", "<b>a = 97</b> : majuscule et minuscule ont <b>32</b> d'écart. Un seul bit change !", "Un mot de 4 lettres = 4 octets = 32 bits."],
@@ -1206,6 +1298,7 @@ function ding() {
   if (!voiceOn) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
     [660, 880].forEach((f, k) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = "square";
       g.gain.setValueAtTime(0.0001, actx.currentTime + k * 0.12); g.gain.exponentialRampToValueAtTime(0.08, actx.currentTime + k * 0.12 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + k * 0.12 + 0.35);
@@ -1236,7 +1329,7 @@ function render() {
   if (M.items.length > 1) { dotsBox = el("div", "items"); main.append(dotsBox); refreshDots(); }
   const row = el("div", "row"); main.append(row);
   updateFab(); if (voiceOn) speakScreen();
-  ({ free: renderFree, copy: renderCopy, decode: renderDecode, encode: renderEncode, quiz: renderQuiz, slider: renderSlider, mixer: renderMixer, cards: renderCards, b2d: renderB2D, d2b: renderD2B, chrono: renderChrono, switch: renderSwitch, combos: renderCombos, odo: renderOdo, name: renderName, case: renderCase, secret: renderSecret, pair: renderPair, context: renderContext, vault: renderVault, memo: renderMemo, tetris: renderTetris, keymachine: renderKeyMachine, whytable: renderWhyTable, test: renderTest, slowcount: renderSlowCount })[M.type](row, M.items[S.i], CH.fmt, CH);
+  ({ free: renderFree, copy: renderCopy, decode: renderDecode, encode: renderEncode, quiz: renderQuiz, slider: renderSlider, mixer: renderMixer, cards: renderCards, b2d: renderB2D, d2b: renderD2B, chrono: renderChrono, switch: renderSwitch, combos: renderCombos, odo: renderOdo, name: renderName, case: renderCase, secret: renderSecret, pair: renderPair, context: renderContext, vault: renderVault, memo: renderMemo, tetris: renderTetris, btetris: renderBTetris, worm: renderWorm, keymachine: renderKeyMachine, whytable: renderWhyTable, test: renderTest, slowcount: renderSlowCount })[M.type](row, M.items[S.i], CH.fmt, CH);
 }
 
 /* ---------- missions ---------- */
@@ -1767,7 +1860,8 @@ function renderSwitch(row, it) {
 
 function renderCombos(row, it) {
   const card = el("div", "card"); card.style.maxWidth = "820px";
-  card.append(el("div", "target", `Avec ${it.n} bit${it.n > 1 ? "s" : ""}, combien de possibilités différentes ?`));
+  card.append(el("div", "target", `Avec ${it.n} bit${it.n > 1 ? "s" : ""}, combien d'états différents peut-on écrire ?`));
+  card.append(el("div", "empty", it.n === 1 ? "Un état, c'est une façon de régler l'interrupteur : éteint (0) ou allumé (1)…" : `Un état, c'est une façon de régler les ${it.n} interrupteurs, par exemple <span class="mono">${"0".repeat(it.n - 1)}1</span>. Combien de façons différentes ?`));
   const sws = el("div", "minisw"); for (let j = 0; j < it.n; j++) sws.append(el("span", "", "▢")); card.append(sws);
   const nr = el("div", "numrow"); const inp = el("input"); inp.type = "number"; inp.placeholder = "Ta réponse";
   const v = el("button", "b primary", "Valider"); nr.append(inp, v);
@@ -1784,7 +1878,7 @@ function renderCombos(row, it) {
     } else {
       tries++; msg.className = "msg bad";
       msg.textContent = it.n === 1 ? "Pas encore. Un bit peut valoir… 0 ou 1. Combien ça fait ?" :
-        it.n <= 3 ? (tries === 1 ? "Pas encore. Essaie d'écrire toutes les possibilités, par exemple 00, 01…" : "Astuce : à chaque bit en plus, le nombre double. 1 bit → 2, 2 bits → 4…") :
+        it.n <= 3 ? (tries === 1 ? "Pas encore. Essaie d'écrire tous les états, par exemple 00, 01…" : "Astuce : à chaque bit en plus, le nombre double. 1 bit → 2, 2 bits → 4…") :
         "Pas encore. Chaque bit en plus double : 2, 4, 8, 16, 32, 64, 128… et le suivant ?";
     }
   };
@@ -2411,6 +2505,329 @@ function renderTetris(row) {
   activeGame = api; drawBits();
   well.append(el("div", "tover", `<b>Tetris binaire</b><span>Des nombres tombent.<br>Allume les bons bits avant qu'ils touchent le fond !</span>`));
 }
+/* ---------- Tetris des bits : le vrai Tetris, chaque case est un bit ---------- */
+const TT_SHAPES = {
+  I: [[0, 0, 0, 0], [1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]],
+  O: [[1, 1], [1, 1]],
+  T: [[0, 1, 0], [1, 1, 1], [0, 0, 0]],
+  S: [[0, 1, 1], [1, 1, 0], [0, 0, 0]],
+  Z: [[1, 1, 0], [0, 1, 1], [0, 0, 0]],
+  J: [[1, 0, 0], [1, 1, 1], [0, 0, 0]],
+  L: [[0, 0, 1], [1, 1, 1], [0, 0, 0]]
+};
+const BT_COL = { 1: ["#e30613", "#8f0410"], 0: ["#3fa9f5", "#1d5f91"] };
+function renderBTetris(row) {
+  let rec = 0; try { rec = +localStorage.getItem("marmite-btetris") || 0; } catch (e) {}
+  const COLS = S.btCols || 10, ROWS = 20, W = WEIGHTS(COLS);
+  const phone = window.innerWidth <= 760;
+  const cs = Math.max(14, Math.min(28, Math.floor((Math.min(window.innerWidth, 1000) - (phone ? 44 : 360)) / COLS), Math.floor((window.innerHeight - (phone ? 330 : 190)) / ROWS)));
+  const card = el("div", "card btcard"); card.style.width = "100%"; card.style.maxWidth = "1000px";
+  const top = el("div", "tools");
+  const sel = el("select");
+  [[10, "10 colonnes (le vrai Tetris)"], [8, "8 colonnes = 1 octet"]].forEach(([v, t]) => { const o = el("option", "", t); o.value = v; if (v === COLS) o.selected = true; sel.append(o); });
+  sel.onchange = () => { S.btCols = +sel.value; render(); };
+  top.append(el("b", "", "Largeur :"), sel);
+  const game = el("div", "btgame");
+  const left = el("div", "btside btleft"), right = el("div", "btside btright"), mid = el("div", "btmid");
+  const holdBox = el("div", "btbox"); holdBox.append(el("h4", "", "Réserve")); const holdCv = el("canvas", "btmini"); holdBox.append(holdCv);
+  const statBox = el("div", "btbox btstats");
+  const stat = lab => { const d = el("div", "btstat"); d.append(el("span", "", lab)); const b = el("b", "", "0"); d.append(b); statBox.append(d); return b; };
+  const sScore = stat("Score"), sLvl = stat("Niveau"), sLines = stat("Lignes"), sRec = stat("Record"); sRec.textContent = rec;
+  left.append(holdBox, statBox);
+  const nextBox = el("div", "btbox"); nextBox.append(el("h4", "", "Suivantes"));
+  const nextCvs = [0, 1, 2].map(() => { const c = el("canvas", "btmini"); nextBox.append(c); return c; });
+  right.append(nextBox);
+  const cv = el("canvas", "btboard"); const over = el("div", "btover");
+  mid.append(cv, over);
+  game.append(left, mid, right);
+  const pad = el("div", "btpad");
+  const binBox = el("div", "btbin"); binBox.append(el("h2", "", "Dernière ligne effacée, lue en binaire"), el("div", "empty", "Efface une ligne : ses " + COLS + " bits deviennent un nombre."));
+  const help = el("div", "bthelp", phone ? "Touche le jeu pour tourner · glisse pour déplacer · lance vers le bas pour faire tomber."
+    : "← → déplacer · ↑ tourner · ↓ descendre · Espace : tomber d'un coup · C : réserve · P : pause");
+  card.append(top, game, pad, help, binBox); row.append(card);
+
+  // canvas
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = COLS * cs * dpr; cv.height = ROWS * cs * dpr; cv.style.width = COLS * cs + "px"; cv.style.height = ROWS * cs + "px"; mid.style.setProperty("--bw", (COLS * cs / 2) + "px");
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+  const mcs = phone ? 9 : 13;
+  [holdCv, ...nextCvs].forEach(c => { c.width = 4 * mcs * dpr; c.height = 2 * mcs * dpr; c.style.width = 4 * mcs + "px"; c.style.height = 2 * mcs + "px"; c.getContext("2d").scale(dpr, dpr); });
+
+  let board, cur, bag, queue, hold, canHold, score, lines, lvl, running = false, paused = false, ended = false, acc = 0, last = 0, clearing = null, gameLines = 0, starGiven = !!stars[curKey()];
+  const newBoard = () => Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+  const makePiece = k => ({ k, m: TT_SHAPES[k].map(r => r.map(v => v ? { b: Math.random() < 0.5 ? 1 : 0 } : null)), x: 0, y: 0 });
+  const place = p => { p.x = Math.floor((COLS - p.m[0].length) / 2); p.y = p.k === "I" ? -1 : 0; return p; };
+  function fill() { while (queue.length < 4) { if (!bag.length) bag = shuffle(Object.keys(TT_SHAPES)); queue.push(makePiece(bag.shift())); } }
+  function collide(m, x, y) {
+    for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++) {
+      if (!m[r][c]) continue; const nx = x + c, ny = y + r;
+      if (nx < 0 || nx >= COLS || ny >= ROWS) return true;
+      if (ny >= 0 && board[ny][nx]) return true;
+    }
+    return false;
+  }
+  const rot = m => m[0].map((_, c) => m.map(r => r[c]).reverse());
+  function spawn() { fill(); cur = place(queue.shift()); fill(); canHold = true; if (collide(cur.m, cur.x, cur.y)) gameOver(); }
+  const speed = () => Math.max(70, 800 * Math.pow(0.84, lvl - 1));
+  const act = f => { if (!running || paused || ended || clearing) return; f(); draw(); };
+  const move = dx => act(() => { if (!collide(cur.m, cur.x + dx, cur.y)) cur.x += dx; });
+  const turn = () => act(() => { const r = rot(cur.m); for (const [dx, dy] of [[0, 0], [-1, 0], [1, 0], [-2, 0], [2, 0], [0, -1]]) if (!collide(r, cur.x + dx, cur.y + dy)) { cur.m = r; cur.x += dx; cur.y += dy; return; } });
+  const soft = () => act(() => { if (!collide(cur.m, cur.x, cur.y + 1)) { cur.y++; score += 1; acc = 0; } else lock(); stats(); });
+  const hard = () => act(() => { while (!collide(cur.m, cur.x, cur.y + 1)) { cur.y++; score += 2; } lock(); stats(); });
+  const holdIt = () => act(() => {
+    if (!canHold) return; canHold = false;
+    const fresh = TT_SHAPES[cur.k], bitsOf = cur.m.flat().filter(Boolean).map(c => c.b);
+    let i = 0; const keep = { k: cur.k, m: fresh.map(r => r.map(v => v ? { b: bitsOf[i++] } : null)) };
+    if (hold) { cur = place(hold); } else { fill(); cur = place(queue.shift()); fill(); }
+    hold = keep; drawMinis();
+  });
+  function lock() {
+    let top = false;
+    cur.m.forEach((r, ry) => r.forEach((c, rx) => { if (!c) return; const y = cur.y + ry; if (y < 0) top = true; else board[y][cur.x + rx] = { b: c.b }; }));
+    if (top) return gameOver();
+    const full = []; board.forEach((r, y) => { if (r.every(Boolean)) full.push(y); });
+    if (full.length) { clearing = { rows: full, t: performance.now() }; cur = null; ding(); }
+    else spawn();
+  }
+  function finishClear() {
+    const rows = clearing.rows; clearing = null;
+    const bitsRows = rows.map(y => board[y].map(c => c.b));
+    board = board.filter((_, y) => !rows.includes(y)); while (board.length < ROWS) board.unshift(Array(COLS).fill(null));
+    const n = rows.length; score += [0, 40, 100, 300, 1200][n] * lvl; lines += n; gameLines += n;
+    const lv = 1 + Math.floor(lines / 10); if (lv > lvl) { lvl = lv; toastMsg(`Niveau ${lvl} ! Ça accélère…`); }
+    showBin(bitsRows); stats();
+    if (gameLines >= 5 && !starGiven) { starGiven = true; S.won = false; giveStar(); confetti(); toastMsg("⭐ Étoile gagnée : 5 lignes effacées !"); }
+    spawn();
+  }
+  function showBin(rowsBits) {
+    binBox.innerHTML = ""; binBox.append(el("h2", "", rowsBits.length > 1 ? `Tes ${rowsBits.length} lignes effacées, lues en binaire` : "Ta ligne effacée, lue en binaire"));
+    rowsBits.slice().reverse().forEach(bits => {
+      const v = bits.reduce((a, b, j) => a + b * W[j], 0), on = W.filter((_, j) => bits[j]);
+      const grid = el("div", "btgrid"); grid.style.gridTemplateColumns = `repeat(${COLS}, minmax(0, 1fr))`;
+      W.forEach(w => grid.append(el("div", "btw", String(w))));
+      bits.forEach(b => grid.append(el("div", "btc b" + b, String(b))));
+      const asc = COLS === 8 && ASCII_OK(v) ? ` · en ASCII : « ${v === 32 ? "espace" : String.fromCharCode(v)} »` : "";
+      binBox.append(grid, el("div", "bteq", `<span class="mono">${bits.join("")}</span> = ${on.length ? on.join(" + ") : "0"} = <b>${v}</b>${asc}`));
+    });
+  }
+  function gameOver() {
+    ended = true; running = false; clearInterval(gameTimer); document.body.classList.remove("ingame"); updateFab();
+    const nr = score > rec; if (nr) { rec = score; try { localStorage.setItem("marmite-btetris", rec); } catch (e) {} }
+    sRec.textContent = rec;
+    showOver(`<b>Partie terminée</b><span>${gameLines} ligne${gameLines > 1 ? "s" : ""} · ${score} points${nr ? "<br>🏆 Nouveau record !" : ""}</span>`, "▶ Rejouer");
+    draw();
+  }
+  function showOver(html, btn) { over.innerHTML = html; const b = el("button", "b primary", btn); b.onclick = start; over.append(b); over.style.display = "flex"; }
+  function stats() { sScore.textContent = score; sLvl.textContent = lvl; sLines.textContent = lines; }
+
+  // dessin
+  function cell(ctx, x, y, s, b, alpha) {
+    const [c1, c2] = BT_COL[b]; ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = c2; ctx.fillRect(x, y, s, s); ctx.fillStyle = c1; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+    if (s >= 12) { ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.round(s * 0.62)}px "DejaVu Sans Mono", Menlo, monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(b), x + s / 2, y + s / 2 + 1); }
+    ctx.globalAlpha = 1;
+  }
+  function draw() {
+    g.fillStyle = "#14162b"; g.fillRect(0, 0, COLS * cs, ROWS * cs);
+    g.strokeStyle = "rgba(255,255,255,.06)"; g.lineWidth = 1;
+    for (let x = 1; x < COLS; x++) { g.beginPath(); g.moveTo(x * cs + .5, 0); g.lineTo(x * cs + .5, ROWS * cs); g.stroke(); }
+    for (let y = 1; y < ROWS; y++) { g.beginPath(); g.moveTo(0, y * cs + .5); g.lineTo(COLS * cs, y * cs + .5); g.stroke(); }
+    if (!board) return;
+    board.forEach((r, y) => r.forEach((c, x) => { if (c) cell(g, x * cs, y * cs, cs, c.b); }));
+    if (clearing) { const k = Math.floor((performance.now() - clearing.t) / 70) % 2; if (k) clearing.rows.forEach(y => { g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(0, y * cs, COLS * cs, cs); }); }
+    if (cur) {
+      let gy = cur.y; while (!collide(cur.m, cur.x, gy + 1)) gy++;
+      cur.m.forEach((r, ry) => r.forEach((c, rx) => { if (c && gy + ry >= 0) { g.strokeStyle = "rgba(255,255,255,.45)"; g.lineWidth = 2; g.strokeRect((cur.x + rx) * cs + 2, (gy + ry) * cs + 2, cs - 4, cs - 4); } }));
+      cur.m.forEach((r, ry) => r.forEach((c, rx) => { if (c && cur.y + ry >= 0) cell(g, (cur.x + rx) * cs, (cur.y + ry) * cs, cs, c.b); }));
+    }
+  }
+  function drawMini(c, p) {
+    const ctx = c.getContext("2d"); ctx.clearRect(0, 0, 4 * mcs, 2 * mcs); if (!p) return;
+    const m = TT_SHAPES[p.k], cells = p.m.flat().filter(Boolean); let i = 0;
+    const rows = m.filter(r => r.some(Boolean)), w = Math.max(...rows.map(r => r.length));
+    const ox = (4 - w) / 2 * mcs, oy = (2 - rows.length) / 2 * mcs;
+    rows.forEach((r, y) => r.forEach((v, x) => { if (v) cell(ctx, ox + x * mcs, oy + y * mcs, mcs, cells[i++].b); }));
+  }
+  function drawMinis() { drawMini(holdCv, hold); nextCvs.forEach((c, k) => drawMini(c, queue && queue[k])); }
+
+  function tick() {
+    const now = performance.now(), dt = now - last; last = now;
+    if (!running || paused || ended) return;
+    if (clearing) { if (now - clearing.t > 260) finishClear(); draw(); drawMinis(); return; }
+    acc += dt;
+    if (acc >= speed()) { acc = 0; if (!collide(cur.m, cur.x, cur.y + 1)) cur.y++; else { lock(); stats(); } }
+    draw(); drawMinis();
+  }
+  function start() {
+    board = newBoard(); bag = []; queue = []; hold = null; score = 0; lines = 0; lvl = 1; gameLines = 0; ended = false; paused = false; clearing = null; running = true;
+    over.style.display = "none"; stats(); spawn(); drawMinis(); draw();
+    document.body.classList.add("ingame"); clearInterval(gameTimer); last = performance.now(); acc = 0; gameTimer = setInterval(tick, 16); activeGame = api;
+  }
+  const api = {
+    key(e) {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const k = e.key, map = { ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowDown: soft, ArrowUp: turn, x: turn, X: turn, " ": hard, c: holdIt, C: holdIt, p: () => api.pause(), P: () => api.pause() };
+      if (!map[k]) return; if (!running && k !== "p" && k !== "P") return;
+      e.preventDefault(); map[k]();
+    },
+    pause(force) { if (!running || ended) return; paused = force === true ? true : !paused; pzBtn.textContent = paused ? "▶" : "⏸"; if (paused) showOver("<b>Pause</b>", "▶ Reprendre"), over.querySelector("button").onclick = () => api.pause(); else over.style.display = "none"; last = performance.now(); }
+  };
+  // boutons (appui long = répétition)
+  const btn = (t, title, f, rep) => {
+    const b = el("button", "b", t); b.title = title; b.setAttribute("aria-label", title);
+    let h1 = null, h2 = null; const stop = () => { clearTimeout(h1); clearInterval(h2); };
+    b.addEventListener("pointerdown", e => { e.preventDefault(); f(); if (rep) h1 = setTimeout(() => { h2 = setInterval(f, 55); }, 170); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+    pad.append(b); return b;
+  };
+  btn("◀", "Gauche", () => move(-1), true); btn("↻", "Tourner", turn); btn("▶", "Droite", () => move(1), true);
+  btn("▼", "Descendre", soft, true); btn("⤓", "Tomber d'un coup", hard); btn("⇄", "Mettre en réserve (C)", holdIt);
+  const pzBtn = btn("⏸", "Pause", () => api.pause());
+  // gestes sur le plateau
+  let sx = 0, sy = 0, st = 0, mx = 0, my = 0, drag = false;
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; st = performance.now(); mx = 0; my = 0; drag = true; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const tx = Math.round((e.clientX - sx) / cs); while (mx < tx) { move(1); mx++; } while (mx > tx) { move(-1); mx--; }
+    const ty = Math.floor((e.clientY - sy) / cs); while (my < ty && performance.now() - st > 180) { soft(); my++; }
+  });
+  cv.addEventListener("pointerup", e => {
+    if (!drag) return; drag = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy, dt = performance.now() - st;
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 300) turn();
+    else if (dy > 50 && dt < 260 && Math.abs(dy) > Math.abs(dx) * 1.5) hard();
+  });
+  cv.addEventListener("pointercancel", () => drag = false);
+  card._bt = { fillBottom() { board[ROWS - 1] = Array.from({ length: COLS }, () => ({ b: Math.random() < .5 ? 1 : 0 })); } };
+  activeGame = api; draw(); drawMinis();
+  showOver(`<b>Tetris des bits</b><span>Le vrai Tetris… mais chaque case est un bit :<br><span style="color:#ff6b6b">1 en rouge</span>, <span style="color:#7cc4ff">0 en bleu</span>.<br>Complète des lignes : elles deviennent des nombres !</span>`, "▶ Jouer");
+}
+
+/* ---------- Le ver binaire : construis l'octet du nombre cible ---------- */
+function renderWorm(row) {
+  const N = 16, nb = S.wormBits || 8, W = WEIGHTS(nb), SPEEDS = { lent: 240, normal: 170, rapide: 115 };
+  const spd = S.wormSpeed || "lent";
+  let rec = 0; try { rec = +localStorage.getItem("marmite-worm-" + nb + spd) || 0; } catch (e) {}
+  const phone = window.innerWidth <= 760;
+  const cs = Math.max(14, Math.min(30, Math.floor((Math.min(window.innerWidth, 1000) - (phone ? 44 : 420)) / N), Math.floor((window.innerHeight - (phone ? 360 : 230)) / N)));
+  const card = el("div", "card wmcard"); card.style.width = "100%"; card.style.maxWidth = "1000px";
+  const top = el("div", "tools");
+  const sb = el("select"); [[4, "4 bits (0 à 15)"], [8, "8 bits = 1 octet (0 à 255)"]].forEach(([v, t]) => { const o = el("option", "", t); o.value = v; if (v === nb) o.selected = true; sb.append(o); });
+  sb.onchange = () => { S.wormBits = +sb.value; render(); };
+  const ss = el("select"); Object.keys(SPEEDS).forEach(k => { const o = el("option", "", "Vitesse : " + k); o.value = k; if (k === spd) o.selected = true; ss.append(o); });
+  ss.onchange = () => { S.wormSpeed = ss.value; render(); };
+  top.append(sb, ss);
+  // la cible
+  const tgt = el("div", "wmtgt");
+  const tline = el("div", "wmtline"); const slots = el("div", "wmslots"); slots.style.gridTemplateColumns = `repeat(${nb}, minmax(0, 1fr))`;
+  const wcells = W.map(w => { const d = el("div", "wmw", String(w)); slots.append(d); return d; });
+  const bcells = W.map(() => { const d = el("div", "wmb", "·"); slots.append(d); return d; });
+  const qline = el("div", "wmq");
+  tgt.append(tline, slots, qline);
+  const game = el("div", "wmgame");
+  const mid = el("div", "btmid"); const cv = el("canvas", "btboard"); const over = el("div", "btover"); mid.append(cv, over);
+  const side = el("div", "btside wmside"); const statBox = el("div", "btbox btstats");
+  const stat = lab => { const d = el("div", "btstat"); d.append(el("span", "", lab)); const b = el("b", "", "0"); d.append(b); statBox.append(d); return b; };
+  const sScore = stat("Score"), sBytes = stat("Nombres"), sRec = stat("Record"); sRec.textContent = rec;
+  side.append(statBox);
+  game.append(mid, side);
+  const pad = el("div", "wmpad");
+  const msg = el("div", "msg");
+  const help = el("div", "bthelp", phone ? "Glisse le doigt sur le jeu ou utilise les flèches." : "Flèches ou W A S D pour diriger · Espace : pause");
+  card.append(top, tgt, game, pad, help, msg); row.append(card);
+  mid.style.setProperty("--bw", (N * cs / 2) + "px");
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = N * cs * dpr; cv.height = N * cs * dpr; cv.style.width = N * cs + "px"; cv.style.height = N * cs + "px";
+  const g = cv.getContext("2d"); g.scale(dpr, dpr);
+
+  let worm, dir, ndir, food, target, k, built, score, bytes, running = false, paused = false, ended = false, acc = 0, last = 0, grow = 0, starGiven = !!stars[curKey()], flash = 0;
+  const rest = () => target - built;
+  const need = () => (W[k] <= rest() ? 1 : 0);
+  const free = () => { const occ = new Set(worm.map(p => p.x + "," + p.y).concat((food || []).map(f => f.x + "," + f.y))); let p, t = 0; do { p = { x: rnd(0, N - 1), y: rnd(0, N - 1) }; t++; } while (occ.has(p.x + "," + p.y) && t < 500); return p; };
+  function newFood() { food = []; const a = free(); food.push({ x: a.x, y: a.y, b: 0 }); const b = free(); food.push({ x: b.x, y: b.y, b: 1 }); }
+  function newTarget() { let t; do { t = rnd(1, 2 ** nb - 1); } while (t === target); target = t; k = 0; built = 0; drawTarget(); }
+  function drawTarget() {
+    tline.innerHTML = `Construis le nombre <span class="bigtarget">${target}</span> <span class="wmsofar">Jusqu'ici : <b>${built}</b></span>`;
+    W.forEach((w, j) => { wcells[j].classList.toggle("cur", j === k && running); bcells[j].classList.toggle("cur", j === k && running); });
+    qline.innerHTML = k < nb ? `Case <b>${W[k]}</b> : est-ce que <b>${W[k]}</b> rentre dans ce qui reste (<b>${rest()}</b>) ? Oui → mange un <span class="wm1">1</span>, non → mange un <span class="wm0">0</span>.` : "";
+  }
+  function resetBits() { bcells.forEach(c => { c.textContent = "·"; c.className = "wmb"; }); }
+  function eat(f) {
+    grow += 1; score += 1;
+    const ok = f.b === need();
+    if (ok) {
+      bcells[k].textContent = f.b; bcells[k].className = "wmb on b" + f.b; if (f.b) built += W[k]; k++;
+      msg.className = "msg ok"; msg.textContent = f.b ? `Oui : ${W[k - 1]} rentre, on écrit 1. Il reste ${rest()}.` : `Non : ${W[k - 1]} ne rentre pas dans ${rest()}, on écrit 0.`;
+      if (k >= nb) {
+        score += 20; bytes += 1; ding();
+        msg.textContent = `✔ ${target} = ${bcells.map(c => c.textContent).join("")} = ${W.filter((w, j) => bcells[j].textContent === "1").join(" + ")}. +20 points !`;
+        if (bytes >= 3 && !starGiven) { starGiven = true; S.won = false; giveStar(); confetti(); toastMsg("⭐ Étoile gagnée : 3 nombres construits !"); }
+        resetBits(); newTarget(); flash = 8;
+      }
+    } else {
+      msg.className = "msg bad"; msg.textContent = `Oups ! ${W[k]} ${need() ? "rentre" : "ne rentre pas"} dans ${rest()} : il fallait un ${need()}. On recommence le nombre.`;
+      k = 0; built = 0; resetBits(); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    }
+    drawTarget(); stats(); newFood();
+  }
+  function step() {
+    dir = ndir; const h = worm[0], nh = { x: h.x + dir.x, y: h.y + dir.y };
+    if (nh.x < 0 || nh.y < 0 || nh.x >= N || nh.y >= N || worm.some((p, i) => i < worm.length - (grow ? 0 : 1) && p.x === nh.x && p.y === nh.y)) return gameOver();
+    worm.unshift(nh); if (grow) grow--; else worm.pop();
+    const f = food.find(f => f.x === nh.x && f.y === nh.y); if (f) eat(f);
+  }
+  function draw() {
+    g.fillStyle = "#14162b"; g.fillRect(0, 0, N * cs, N * cs);
+    g.strokeStyle = "rgba(255,255,255,.05)";
+    for (let i = 1; i < N; i++) { g.beginPath(); g.moveTo(i * cs + .5, 0); g.lineTo(i * cs + .5, N * cs); g.stroke(); g.beginPath(); g.moveTo(0, i * cs + .5); g.lineTo(N * cs, i * cs + .5); g.stroke(); }
+    if (!worm) return;
+    if (flash > 0) { g.fillStyle = `rgba(255,212,0,${flash / 30})`; g.fillRect(0, 0, N * cs, N * cs); flash--; }
+    food.forEach(f => { const [c1, c2] = BT_COL[f.b]; g.fillStyle = c2; g.fillRect(f.x * cs + 1, f.y * cs + 1, cs - 2, cs - 2); g.fillStyle = c1; g.fillRect(f.x * cs + 3, f.y * cs + 3, cs - 6, cs - 6);
+      g.fillStyle = "#fff"; g.font = `bold ${Math.round(cs * .66)}px "DejaVu Sans Mono", Menlo, monospace`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(f.b), f.x * cs + cs / 2, f.y * cs + cs / 2 + 1); });
+    worm.forEach((p, i) => { g.fillStyle = i ? (i % 2 ? "#1f9d55" : "#2bb866") : "#39ff88"; g.fillRect(p.x * cs + 1, p.y * cs + 1, cs - 2, cs - 2); });
+    const h = worm[0]; g.fillStyle = "#14162b"; const e = Math.max(2, cs / 6);
+    const ex = dir.x ? [cs * (dir.x > 0 ? .65 : .25)] : [cs * .3, cs * .62], ey = dir.y ? [cs * (dir.y > 0 ? .65 : .25)] : [cs * .3, cs * .62];
+    if (dir.x) ey.forEach(y => g.fillRect(h.x * cs + ex[0], h.y * cs + y, e, e)); else ex.forEach(x => g.fillRect(h.x * cs + x, h.y * cs + ey[0], e, e));
+  }
+  function stats() { sScore.textContent = score; sBytes.textContent = bytes; }
+  function tick() {
+    const now = performance.now(), dt = now - last; last = now;
+    if (!running || paused || ended) return;
+    acc += dt; if (acc >= SPEEDS[spd]) { acc = 0; step(); } draw();
+  }
+  function gameOver() {
+    ended = true; running = false; clearInterval(gameTimer); document.body.classList.remove("ingame"); updateFab(); draw();
+    const nr = score > rec; if (nr) { rec = score; try { localStorage.setItem("marmite-worm-" + nb + spd, rec); } catch (e) {} }
+    sRec.textContent = rec;
+    showOver(`<b>Partie terminée</b><span>${bytes} nombre${bytes > 1 ? "s" : ""} construit${bytes > 1 ? "s" : ""} · ${score} points${nr ? "<br>🏆 Nouveau record !" : ""}</span>`, "▶ Rejouer");
+  }
+  function showOver(html, btn) { over.innerHTML = html; const b = el("button", "b primary", btn); b.onclick = start; over.append(b); over.style.display = "flex"; }
+  function start() {
+    const c = Math.floor(N / 2); worm = [{ x: c, y: c }, { x: c - 1, y: c }, { x: c - 2, y: c }]; dir = ndir = { x: 1, y: 0 }; grow = 0;
+    score = 0; bytes = 0; ended = false; paused = false; running = true; food = []; resetBits(); newTarget(); newFood(); stats(); msg.textContent = "";
+    over.style.display = "none"; draw(); document.body.classList.add("ingame"); clearInterval(gameTimer); last = performance.now(); acc = 0; gameTimer = setInterval(tick, 16); activeGame = api;
+  }
+  const turn = (x, y) => { if (!running || paused) return; if (x === -dir.x && y === -dir.y) return; ndir = { x, y }; };
+  const api = {
+    key(e) {
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const m = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[e.key];
+      if (m && running) { e.preventDefault(); turn(...m); }
+      else if ((e.key === " " || e.key === "p" || e.key === "P") && running) { e.preventDefault(); api.pause(); }
+    },
+    pause(force) { if (!running || ended) return; paused = force === true ? true : !paused; if (paused) { showOver("<b>Pause</b>", "▶ Reprendre"); over.querySelector("button").onclick = () => api.pause(); } else over.style.display = "none"; last = performance.now(); }
+  };
+  const pbtn = (t, title, x, y, cls) => { const b = el("button", "b " + cls, t); b.title = title; b.setAttribute("aria-label", title); b.addEventListener("pointerdown", e => { e.preventDefault(); turn(x, y); }); pad.append(b); };
+  pbtn("▲", "Haut", 0, -1, "wu"); pbtn("◀", "Gauche", -1, 0, "wl"); pbtn("▼", "Bas", 0, 1, "wd"); pbtn("▶", "Droite", 1, 0, "wr");
+  let sx = 0, sy = 0;
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); sx = e.clientX; sy = e.clientY; });
+  cv.addEventListener("pointermove", e => { if (!e.buttons && e.pointerType === "mouse") return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0); else turn(0, Math.sign(dy)); sx = e.clientX; sy = e.clientY; });
+  card._wm = { eatRight() { eat({ b: need() }); }, eatWrong() { eat({ b: 1 - need() }); } };
+  activeGame = api; target = 0; newTarget(); draw();
+  showOver(`<b>Le ver binaire</b><span>Le ver mange des bits.<br>Construis le nombre demandé, case par case, de gauche à droite.<br><span style="color:#ff6b6b">1 en rouge</span>, <span style="color:#7cc4ff">0 en bleu</span>. Ne touche ni les murs, ni ta queue !</span>`, "▶ Jouer");
+}
+
 function toastMsg(html) { const t = document.getElementById("toast"); t.innerHTML = html; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3500); }
 
 /* ---------- Machine à lettres : de la touche à l'écran ---------- */
@@ -2779,7 +3196,7 @@ const TEST_PARTS = {
         corr: `${bin8(n8)} = ${sumTxt(n8)} = ${n8}` },
       { skill: "Écrire un nombre en binaire", link: [2, "d2b"], type: "bits", q: `Écris le nombre <b>${d}</b> en binaire, sur 8 bits.`, ans: d,
         corr: `${d} = ${sumTxt(d)}, donc ${bin8(d)} (un 1 sous chaque poids utilisé)` },
-      { skill: "Bits et possibilités", link: [0, "combos"], type: "num", q: `Avec ${nb} bits, combien de possibilités différentes ?`, ans: 2 ** nb,
+      { skill: "Bits et possibilités", link: [0, "combos"], type: "num", q: `Avec ${nb} bits, combien d'états différents (suites de 0 et de 1) peut-on écrire ?`, ans: 2 ** nb,
         corr: `${Array(nb).fill(2).join(" × ")} = ${2 ** nb}` },
       (() => { const N = [8, 16, 32, 64, 128][rnd(0, 4)] + (Math.random() < .5 ? 0 : -1); const L = N.toString(2).length;
         return { skill: "Nombre de bits nécessaires", link: [1, "slowcount"], type: "num", q: `Combien de bits faut-il, au minimum, pour écrire le nombre <b>${N}</b> ?`, ans: L,
