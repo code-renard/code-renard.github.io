@@ -614,6 +614,46 @@ header h1 .pxt:last-child{margin-left:4px;align-self:flex-end;margin-bottom:2px}
   .wmtline{font-size:16px}.wmtline .bigtarget{font-size:30px}.wmw{font-size:10px}.wmb{font-size:18px}.wmq{font-size:15px}
   .wmpad{grid-template-columns:repeat(3,72px)}
 }
+
+/* Briefings */
+.brief{width:100%;max-width:1000px}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:bold 13px var(--mono);color:var(--muted)}
+.btag{background:#e30613;color:#fff;padding:4px 10px;text-transform:uppercase}
+.btitle{text-align:center;margin:12px 0 4px}
+.bstage{min-height:320px;cursor:default;padding:10px 0;color:var(--ink);overflow-x:auto}
+.bline{font-size:20px;color:var(--ink);text-align:center;padding:6px 10px;min-height:1.4em}
+.bnav{justify-content:center;margin-top:10px}
+.bnav .b{font-size:20px;padding:10px 22px}
+.bnav .b.waiting{opacity:.45}
+.bopts{width:100%;max-width:620px}
+.bmodal{position:fixed;inset:0;background:rgba(20,22,43,.85);z-index:55;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:46px 10px 20px}
+.bminner{position:relative;width:min(1000px,100%)}
+.bclose{position:absolute;top:-38px;right:0;font:bold 14px var(--mono);background:#fff;border:3px solid var(--ink);padding:6px 12px;cursor:pointer;color:var(--ink)}
+.brow{margin:0 0 10px}
+.bagain{font-size:14px!important;padding:6px 12px!important}
+.bhelp{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff6cc;border:4px solid var(--ink);padding:10px 14px;margin:0 0 12px;color:var(--ink);font-size:18px;font-weight:700;animation:pop .3s;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+@media (max-width:760px){
+  .bstage{min-height:240px;gap:10px!important;padding:6px 0}
+  .bline{font-size:16px}
+  .bnav .b{font-size:17px;padding:10px 14px}
+  .bstage .pbits{gap:3px;width:100%;justify-content:center}
+  .bstage .pbit,.bstage .pw,.bstage .pw.big{width:auto;flex:1 1 0;min-width:0;max-width:46px;font-size:22px}
+  .bstage .pbit{height:46px}
+  .bstage .pw{height:34px;font-size:13px}
+  .bstage .pcols{gap:10px}.bstage .pcol{min-width:0;padding:12px}.bstage .pcol h3{font-size:20px}.bstage .pcol p{font-size:16px}
+  .bstage .prgb,.bstage .pimg.zoom{zoom:.7}
+  .bstage .pflicker{zoom:.4}
+  .bstage .plamp{transform:none;margin:10px}
+  .bstage .pchain{font-size:34px;gap:10px;flex-wrap:wrap;justify-content:center}
+  .bstage .pletter{font-size:54px}.bstage .pletter.big{font-size:80px}
+  .bstage .psms{font-size:34px}.bstage .pemoji{font-size:56px}
+  .bstage .pfile pre{font-size:18px}.bstage .pfile span{font-size:14px}
+  .bstage .pdigits{font-size:26px}
+  .bstage .ptab{font-size:22px}
+  .bstage .pbignum.huge{font-size:44px}
+  .bstage .wmsg{font-size:22px}
+  .bhelp{font-size:16px}
+}
 /* ===================== SMARTPHONES ===================== */
 .circ{max-width:100%;height:auto}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -1325,7 +1365,15 @@ function render() {
   renderHeader();
   const CH = CHAPTERS[S.ch], M = CH.missions[S.m], main = document.getElementById("main");
   main.innerHTML = "";
+  if (briefActive) { briefActive.destroy(); briefActive = null; }
+  errCount = 0; lastBad = ""; helpShown = false; renderedAt = performance.now();
   const cons = el("div", "consigne"); cons.append(foxEl(4), el("div", "bubble", `${M.consigne}<small>${M.sub}</small>`)); main.append(cons);
+  if (needBrief()) {
+    const brow = el("div", "row"); main.append(brow); updateFab();
+    briefActive = briefPlayer(brow, BRIEF[briefKey()], { gate: true, onDone() { briefDone[briefKey()] = 1; saveBrief(); render(); window.scrollTo(0, 0); } });
+    return;
+  }
+  if (BRIEF[briefKey()]) { const ag = el("div", "tools brow"), bb = el("button", "b bagain", "📖 Revoir l'explication"); bb.onclick = openBriefModal; ag.append(bb); main.append(ag); }
   if (M.items.length > 1) { dotsBox = el("div", "items"); main.append(dotsBox); refreshDots(); }
   const row = el("div", "row"); main.append(row);
   updateFab(); if (voiceOn) speakScreen();
@@ -3447,6 +3495,127 @@ function renderSlowCount(row, it) {
   const h = el("div"); card.append(h, msg);
   scActive = counterWidget(h, { onDone(p) { msg.className = "msg ok"; msg.textContent = "✔ Avec 4 bits : 16 nombres, de 0 à 15. Pour écrire 16, il faut un 5e bit."; win("Avec 4 bits : 16 nombres, de 0 à 15. Pour écrire 16, il faut un 5e bit !", { stay: true }); } });
 }
+
+/* ---------- Briefings : l'explication avant l'exercice (écrans du mode prof) ---------- */
+// s = écrans du mode prof (index dans PRES[chapitre]), q/o = question éclair (la 1re option est la bonne),
+// re = écran à revoir en cas d'erreur, help = seulement proposé (pas obligatoire)
+const BRIEF = {
+  "0-0": { s: [0, 1], q: "Un bit peut valoir…", o: ["0 ou 1", "un chiffre de 0 à 9", "n'importe quel nombre"], re: 1 },
+  "0-1": { s: [2, 3], q: "Chaque bit en plus… le nombre d'états différents.", o: ["double", "ajoute 1 à", "ne change pas"], re: 0 },
+  "0-2": { s: [1, 2], help: true },
+  "1-0": { s: [0], q: "La machine compte avec combien de chiffres ?", o: ["2 : le 0 et le 1", "10 : de 0 à 9", "8"], re: 0 },
+  "1-1": { s: [2], q: "En binaire, qu'écrit la machine après 1 ?", o: ["10", "2", "11"], re: 0 },
+  "1-2": { s: [3], q: "Les poids : 1, 2, 4, 8… Quel est le suivant ?", o: ["16", "10", "12"], re: 0 },
+  "2-0": { s: [0], q: "Quel nombre est 0101 ? (poids 8 4 2 1)", o: ["5, car 4 + 1", "101", "3"], re: 0 },
+  "2-1": { s: [1], q: "On veut écrire 37. Est-ce que 64 rentre dans 37 ?", o: ["Non → j'écris 0", "Oui → j'écris 1"], re: 0 },
+  "2-2": { s: [1], help: true }, "2-3": { s: [0, 1], help: true }, "2-4": { s: [1], help: true },
+  "2-5": { s: [0], help: true }, "2-6": { s: [1], help: true },
+  "3-1": { s: [1, 2], q: "À quoi sert la table ASCII ?", o: ["À donner le même numéro à chaque caractère, partout", "À dessiner les lettres", "À traduire les mots"], re: 0 },
+  "3-2": { s: [3, 4], q: "Dans la table ASCII, A = 65. Combien vaut B ?", o: ["66", "65", "97"], re: 1 },
+  "3-3": { s: [5], q: "A = 65 et a = 97. Quel est l'écart ?", o: ["32", "1", "65"], re: 0 },
+  "3-4": { s: [4], help: true },
+  "3-5": { s: [6], q: "Le mot SALUT prend combien d'octets ?", o: ["5, un par lettre", "1", "40"], re: 0 },
+  "3-6": { s: [4, 5], help: true },
+  "4-0": { s: [0, 1], q: "Dans un fichier P1, que veut dire 1 ?", o: ["Une case noire", "Une case blanche"], re: 0 },
+  "4-2": { s: [1], help: true }, "4-3": { s: [1], help: true }, "4-4": { s: [0, 1], help: true },
+  "5-0": { s: [0, 1], q: "Dans un fichier P2, que veut dire 0 ?", o: ["Noir", "Blanc", "Gris moyen"], re: 1 },
+  "5-3": { s: [0, 1], help: true }, "5-4": { s: [1], help: true }, "5-5": { s: [0, 1], help: true },
+  "6-0": { s: [0, 1], q: "Avec la lumière, rouge + vert donne…", o: ["du jaune", "du marron", "du violet"], re: 0 },
+  "6-3": { s: [0], help: true }, "6-4": { s: [0], help: true }, "6-5": { s: [0, 1, 2], help: true },
+  "7-0": { s: [0, 1], q: "L'octet 01000001, c'est…", o: ["65, ou A, ou un gris : ça dépend du logiciel qui le lit", "toujours la lettre A", "toujours le nombre 65"], re: 0 }
+};
+let briefDone = {}; try { briefDone = JSON.parse(localStorage.getItem("marmite-brief") || "{}") || {}; } catch (e) { briefDone = {}; }
+const saveBrief = () => { try { localStorage.setItem("marmite-brief", JSON.stringify(briefDone)); } catch (e) {} };
+const briefKey = () => S.ch + "-" + S.m;
+function needBrief() {
+  const k = briefKey(), B = BRIEF[k]; if (!B || B.help || briefDone[k]) return false;
+  return !CHAPTERS[S.ch].missions[S.m].items.some((_, i) => stars[key(S.ch, S.m, i)]);
+}
+let briefActive = null, errCount = 0, lastBad = "", helpShown = false, renderedAt = 0;
+
+function briefPlayer(host, B, opts) {
+  const box = el("div", "card brief");
+  const head = el("div", "bhead"), count = el("span", "bcount");
+  head.append(el("span", "btag", opts.gate ? "📖 D'abord, l'explication" : "📖 L'explication"), count);
+  const title = el("div", "btitle"), stage = el("div", "pstage bstage"), line = el("div", "bline");
+  const nav = el("div", "tools bnav"), prev = el("button", "b", "← Retour"), next = el("button", "b primary", "Suivant →");
+  nav.append(prev, next);
+  box.append(head, title, stage, line, nav); host.append(box);
+  const scenes = B.s.map(i => PRES[S.ch][i]).filter(Boolean);
+  let si = 0, k = 0, ctx = null, lockT = null, dead = false;
+  const isLastStep = () => si === scenes.length - 1 && !(scenes[si].n > 1 && k < scenes[si].n - 1);
+  function lock(ms) { next.disabled = true; next.classList.add("waiting"); clearTimeout(lockT); lockT = setTimeout(() => { if (!dead) { next.disabled = false; next.classList.remove("waiting"); } }, ms); }
+  function show(fresh) {
+    pclear(); const s = scenes[si];
+    if (fresh) { stage.innerHTML = ""; stage.className = "pstage bstage"; title.textContent = ""; title.append(pxText(s.t, 13, 2, "#14162b", "#e30613")); ctx = s.init ? s.init(stage) : null; }
+    if (s.step) s.step(ctx, k, stage);
+    line.textContent = s.l || "";
+    count.textContent = `Écran ${si + 1} / ${scenes.length}` + (s.n > 1 ? `  ·  ${"●".repeat(k + 1)}${"○".repeat(s.n - k - 1)}` : "");
+    prev.disabled = si === 0 && k === 0;
+    next.textContent = isLastStep() ? (opts.gate ? "Question éclair →" : "J'ai compris ✔") : "Suivant →";
+    lock(fresh ? 2500 : 1300);
+    if (fresh) speak(s.t + ". " + (s.l || ""));
+  }
+  next.onclick = () => {
+    const s = scenes[si];
+    if (s.n > 1 && k < s.n - 1) { k++; show(false); }
+    else if (si < scenes.length - 1) { si++; k = 0; show(true); }
+    else if (opts.gate) ask(); else opts.onDone();
+  };
+  function goto(s2, k2) { si = s2; k = 0; show(true); if (k2 > 0) { for (let j = 1; j < k2; j++) scenes[si].step(ctx, j, stage); k = k2; show(false); } }
+  prev.onclick = () => { if (k > 0) goto(si, k - 1); else if (si > 0) { const s = scenes[si - 1]; goto(si - 1, s.n > 1 ? s.n - 1 : 0); } };
+  function ask() {
+    pclear(); stage.innerHTML = ""; title.textContent = ""; title.append(pxText("QUESTION ÉCLAIR", 13, 2, "#14162b", "#e30613"));
+    line.textContent = ""; count.textContent = "Réponds juste pour débloquer l'exercice"; nav.style.display = "none";
+    const m = el("div", "msg"), wrap = el("div", "opts bopts");
+    stage.append(el("div", "target", B.q), wrap, m); speak(B.q);
+    shuffle(B.o.map((t, i) => ({ t, i }))).forEach(o => {
+      const b = el("button", "opt", o.t);
+      b.onclick = () => {
+        wrap.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        if (o.i === 0) { b.classList.add("yes"); m.className = "msg ok"; m.textContent = "✔ Bravo ! L'exercice est débloqué."; ding(); speak("Bravo ! L'exercice est débloqué."); setTimeout(() => { if (!dead) opts.onDone(); }, 1200); }
+        else { b.classList.add("no"); m.className = "msg bad"; m.textContent = "Pas tout à fait. On regarde encore cet écran, puis tu réessaies."; speak(m.textContent);
+          setTimeout(() => { if (dead) return; nav.style.display = ""; si = Math.min(B.re || 0, scenes.length - 1); k = 0; show(true); }, 1800); }
+      };
+      wrap.append(b);
+    });
+  }
+  show(true);
+  return { destroy() { dead = true; clearTimeout(lockT); pclear(); } };
+}
+
+function openBriefModal() {
+  const B = BRIEF[briefKey()]; if (!B) return;
+  const ov = el("div", "bmodal"), inner = el("div", "bminner"), close = el("button", "bclose", "✕ Fermer");
+  inner.append(close); ov.append(inner); document.body.append(ov);
+  let p = null; const done = () => { if (p) p.destroy(); ov.remove(); };
+  close.onclick = done;
+  p = briefPlayer(inner, B, { gate: false, onDone: done });
+}
+
+function offerHelp() {
+  if (helpShown || !BRIEF[briefKey()]) return; helpShown = true;
+  const main = document.getElementById("main"), cons = main.querySelector(".consigne"); if (!cons) return;
+  const h = el("div", "bhelp");
+  const b = el("button", "b primary", "📖 Voir l'explication");
+  b.onclick = () => { h.remove(); openBriefModal(); };
+  h.append(foxEl(3, "jump"), el("span", "", "Tu bloques ? Regarde l'explication, ça prend 30 secondes."), b);
+  cons.after(h); h.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  speak("Tu bloques ? Regarde l'explication, ça prend trente secondes.");
+}
+const NO_ERRWATCH = ["encode", "free", "pair", "name", "keymachine", "test", "memo", "vault"];
+new MutationObserver(ms => {
+  if (performance.now() - renderedAt < 400) return;
+  const M = CHAPTERS[S.ch].missions[S.m]; if (!BRIEF[briefKey()] || NO_ERRWATCH.includes(M.type)) return;
+  for (const mu of ms) {
+    const t = mu.target.nodeType === 3 ? mu.target.parentElement : mu.target;
+    const b = t && t.closest ? t.closest(".msg.bad") : null;
+    if (!b || b.closest(".brief")) continue;
+    const tx = b.textContent.trim(); if (!tx || tx === lastBad) continue;
+    lastBad = tx; errCount++;
+    if (errCount >= 2) offerHelp();
+  }
+}).observe(document.getElementById("main"), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
 
 render();
 showStory();
